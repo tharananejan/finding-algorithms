@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze X Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Maze <span>X</span></h1>
+            <p>Interactive Map Builder & Simulator</p>
+        </header>
+
+        <main>
+            <div class="controls-panel glass-panel">
+                <div class="control-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <option value="1">Flood Fill</option>
+                        <option value="2">Wall Follower (Left)</option>
+                        <option value="3">Wall Follower (Right)</option>
+                        <option value="4" selected>A*</option>
+                        <option value="5">BFS</option>
+                        <option value="6">DFS</option>
+                        <option value="7">Dijkstra</option>
+                        <option value="8">Tremaux</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Mode</label>
+                    <div class="toggle-group">
+                        <button id="mode-draw" class="active">Draw</button>
+                        <button id="mode-erase">Erase</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Brush</label>
+                    <div class="brush-group">
+                        <button class="brush-btn active" data-wall="block" title="Full Block">⬛</button>
+                        <button class="brush-btn" data-wall="wall-n" title="North Wall">⬆️</button>
+                        <button class="brush-btn" data-wall="wall-e" title="East Wall">➡️</button>
+                        <button class="brush-btn" data-wall="wall-s" title="South Wall">⬇️</button>
+                        <button class="brush-btn" data-wall="wall-w" title="West Wall">⬅️</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="btn-solve" class="primary-btn">Solve Maze</button>
+                    <button id="btn-clear" class="secondary-btn">Clear Maze</button>
+                </div>
+                
+                <div id="stats" class="stats-box hidden">
+                    <p>Steps: <span id="stat-steps">0</span></p>
+                    <p>Status: <span id="stat-status">Running...</span></p>
+                </div>
+            </div>
+
+            <div class="maze-container glass-panel">
+                <div id="maze-grid" class="maze-grid"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
